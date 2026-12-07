@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="가상의 대학생 고승연의 연습용 포트폴리오입니다. 모든 이력은 가상입니다.">
+<title>고승연 포트폴리오 (가상)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23f4b8c4'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --cream:#fff9ef; --cream-deep:#fbf0de; --paper:#fffdf8;
+    --pink:#f8d3da; --pink-soft:#fdeaed; --rose:#a8455f;
+    --ink:#3f2f31; --muted:#715d60; --line:#eed9cf;
+    --shadow:0 10px 30px rgba(130,80,70,.10);
+    --header-h:64px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-padding-top:calc(var(--header-h) + 12px)}
+  body{
+    font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    background:var(--cream);color:var(--ink);line-height:1.7;
+    word-break:keep-all;overflow-wrap:anywhere;
+  }
+  a{color:inherit}
+  button{font:inherit;color:inherit;cursor:pointer}
+  :focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+  .wrap{width:min(1080px,100% - 40px);margin-inline:auto}
+  .skip{position:absolute;left:-9999px}
+  .skip:focus{left:12px;top:12px;z-index:100;background:var(--paper);padding:8px 14px;border-radius:8px}
+
+  /* 헤더·메뉴 */
+  header{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
+  .bar{min-height:var(--header-h);display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .logo{font-weight:800;text-decoration:none;font-size:1.05rem}
+  .logo small{margin-left:8px;font-size:.72rem;font-weight:700;color:var(--rose);background:var(--pink-soft);padding:3px 8px;border-radius:99px}
+  nav ul{display:flex;list-style:none;gap:4px}
+  nav a{display:block;padding:8px 13px;border-radius:99px;text-decoration:none;font-size:.95rem}
+  nav a:hover,nav a[aria-current="true"]{background:var(--pink-soft);color:var(--rose)}
+  .menu-btn{display:none;border:1px solid var(--line);background:var(--cream);border-radius:10px;padding:7px 13px}
+
+  .notice{background:var(--pink);text-align:center;font-size:.87rem;font-weight:600;padding:9px 16px}
+
+  /* 소개 */
+  .hero{padding:56px 0 40px;overflow-x:clip}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:center}
+  .eyebrow{color:var(--rose);font-weight:700;font-size:.92rem;margin-bottom:10px}
+  h1{font-size:clamp(1.9rem,4.2vw,3rem);line-height:1.3;letter-spacing:-.02em;margin-bottom:18px}
+  .lead{color:var(--muted);margin-bottom:18px}
+  .facts{list-style:none;display:grid;gap:6px;margin-bottom:24px;font-size:.95rem}
+  .facts b{display:inline-block;min-width:74px;color:var(--rose)}
+  .actions{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;border:1px solid var(--rose);border-radius:99px;padding:10px 20px;font-weight:700;font-size:.93rem;background:transparent;color:var(--rose)}
+  .btn.primary{background:var(--rose);color:#fff}
+  .btn:hover{box-shadow:var(--shadow)}
+  .btn:disabled{cursor:not-allowed;opacity:.65;box-shadow:none}
+
+  /* 데이터 작업실 */
+  .scene{min-width:0}
+  .scene-stage{padding:28px 14px 14px;perspective:900px}
+  .scene-motion{pointer-events:none;transform-origin:50% 50%}
+  .scene-motion svg{display:block;width:100%;height:auto}
+  .scene figcaption{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:13px 16px;font-size:.9rem;color:var(--muted)}
+  .scene-controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px}
+  .motion-status{font-size:.82rem;color:var(--muted)}
+  html:not(.js) .scene-controls{display:none}
+
+  /* 섹션 */
+  section.block{padding:62px 0}
+  section.alt{background:var(--cream-deep)}
+  h2{font-size:1.65rem;line-height:1.35;margin-bottom:6px}
+  .sub{color:var(--muted);margin-bottom:28px}
+  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px}
+  .card h3{font-size:1.12rem;line-height:1.45}
+  .card p{font-size:.94rem;color:var(--muted)}
+  .card .btn{margin-top:auto;align-self:flex-start}
+  .tag{align-self:flex-start;background:var(--pink-soft);color:var(--rose);font-size:.76rem;font-weight:700;border-radius:99px;padding:3px 10px}
+  .chips{list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{background:var(--cream-deep);border-radius:8px;padding:3px 9px;font-size:.82rem}
+  .card ul.plain{padding-left:18px;font-size:.93rem;color:var(--muted)}
+
+  .timeline{list-style:none;border-left:3px solid var(--pink);padding-left:24px;display:grid;gap:18px}
+  .timeline li{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+  .timeline li::before{content:"";position:absolute;left:-32px;top:25px;width:13px;height:13px;border-radius:50%;background:var(--rose)}
+  .timeline time{font-size:.83rem;font-weight:700;color:var(--rose)}
+  .timeline h3{font-size:1.05rem}
+  .timeline p{font-size:.93rem;color:var(--muted)}
+
+  .contact{background:var(--pink-soft);border-radius:24px;padding:34px 24px;text-align:center}
+  .email{display:block;font-size:1.35rem;font-weight:800;margin:6px 0 18px}
+  #copyStatus{min-height:1.7em;margin-top:8px;font-size:.88rem}
+  footer{text-align:center;padding:26px 20px;font-size:.84rem;color:var(--muted);border-top:1px solid var(--line)}
+
+  /* 상세 보기 */
+  dialog{margin:auto;width:min(600px,100% - 28px);max-height:85vh;overflow:auto;border:0;border-radius:22px;padding:26px;background:var(--paper);color:var(--ink);box-shadow:0 30px 80px rgba(60,30,30,.3)}
+  dialog::backdrop{background:rgba(63,47,49,.55)}
+  dialog h3{font-size:1.3rem;line-height:1.4;margin:10px 0 14px}
+  dialog h4{color:var(--rose);margin:14px 0 4px;font-size:.95rem}
+  dialog ul{padding-left:20px}
+  dialog .tag{display:inline-block}
+  .dialog-close{float:right;border:1px solid var(--line);background:var(--cream);border-radius:99px;padding:5px 14px}
+
+  /* 역할·배운 점 표시 */
+  .strengths{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+  .strengths li{background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:5px 13px;font-size:.88rem;font-weight:700;color:var(--rose)}
+  .story{display:grid;gap:8px;margin:2px 0 4px}
+  .story div{background:var(--cream);border-radius:12px;padding:9px 12px}
+  .story dt{font-size:.78rem;font-weight:800;color:var(--rose)}
+  .story dd{font-size:.9rem;color:var(--ink);line-height:1.6}
+  .power{font-size:.85rem;font-weight:700;color:var(--rose)}
+  .timeline dl{display:grid;gap:6px;margin-top:10px}
+  .timeline dl div{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;font-size:.92rem}
+  .timeline dt{font-weight:800;color:var(--rose)}
+  .timeline dd{color:var(--ink)}
+  .proof{font-size:.84rem;font-weight:700;color:var(--rose)}
+  .fit{margin-top:22px;background:var(--pink-soft);border-radius:20px;padding:22px 24px}
+  .fit h3{font-size:1.05rem;margin-bottom:6px}
+  .fit ul{padding-left:20px;color:var(--ink);font-size:.94rem}
+  dialog .role-box{background:var(--cream-deep);border-radius:12px;padding:10px 14px;font-size:.93rem}
+  dialog .learn{background:var(--pink-soft);border-radius:12px;padding:10px 14px}
+  dialog .fit-note{border-left:3px solid var(--pink);padding-left:12px;color:var(--muted)}
+  @media (max-width:820px){
+    .hero{padding-top:34px}
+    .hero-grid{grid-template-columns:minmax(0,1fr);gap:22px}
+    .grid{grid-template-columns:minmax(0,1fr)}
+    .scene-stage{padding-inline:8px}
+    section.block{padding:46px 0}
+  }
+  @media (max-width:640px){
+    .timeline dl div{grid-template-columns:minmax(0,1fr);gap:0}
+    html.js .menu-btn{display:block}
+    html.js nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--paper);border-bottom:1px solid var(--line);padding:8px 20px 14px}
+    html.js nav.open{display:block}
+    html.js nav ul{flex-direction:column}
+    html:not(.js) .bar{flex-wrap:wrap}
+    html:not(.js) nav ul{flex-wrap:wrap}
+    html:not(.js){--header-h:120px}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#about">고승연<small>가상 포트폴리오</small></a>
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="siteNav">메뉴</button>
+    <nav id="siteNav" aria-label="주요 메뉴">
+      <ul>
+        <li><a href="#about">소개</a></li>
+        <li><a href="#projects">프로젝트</a></li>
+        <li><a href="#skills">강점</a></li>
+        <li><a href="#activities">활동 기록</a></li>
+        <li><a href="#contact">연락처</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<p class="notice">⚠️ 연습용 가상 포트폴리오입니다. 인물·학적·경력·활동·성과는 모두 지어낸 것이며, 언급된 기관·기업과 무관합니다.</p>
+
+<main id="main">
+  <section class="hero" id="about" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">한국무역협회 지원 · 가상 지원자</p>
+        <h1 id="heroTitle">데이터로 시장을 읽고,<br>무역의 다음 길을 찾는<br>고승연입니다.</h1>
+        <p class="lead">기준을 먼저 세워 비교하고, 근거 있는 제안으로 바꾸는 일을 좋아합니다. 팀 프로젝트와 인턴에서 늘 ‘조사 → 정리 → 제안’을 맡아 왔고, 이 경험을 한국무역협회에서 수출기업의 해외 시장 진출을 돕는 일에 쓰고 싶습니다.</p>
+        <ul class="strengths" aria-label="핵심 강점">
+          <li>기준을 세워 비교하기</li>
+          <li>데이터를 근거 있는 제안으로</li>
+          <li>팀을 끝까지 챙기는 소통</li>
+        </ul>
+        <ul class="facts">
+          <li><b>학교</b>가톨릭대학교 국제학부 (가상 학적)</li>
+          <li><b>복수전공</b>경영학과</li>
+          <li><b>인턴</b>아모레퍼시픽 (가상 경력)</li>
+          <li><b>대외활동</b>코트라 덱스터즈 (가상 활동)</li>
+        </ul>
+        <div class="actions">
+          <a class="btn primary" href="#projects">프로젝트 보기</a>
+          <a class="btn" href="#contact">연락처</a>
+        </div>
+      </div>
+
+      <figure class="scene">
+        <div class="scene-stage">
+          <div class="scene-motion">
+            <svg viewBox="0 0 560 450" role="img" aria-labelledby="sceneTitle sceneDesc">
+              <title id="sceneTitle">고승연의 데이터 작업실</title>
+              <desc id="sceneDesc">둥근 캐릭터가 나무 책상에서 두 대의 모니터로 차트와 시장 지도를 살펴보고, 옆에는 식물과 머그컵이 놓인 그림</desc>
+              <defs>
+                <linearGradient id="gBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fdeaed"/><stop offset="1" stop-color="#fbf0de"/></linearGradient>
+                <linearGradient id="gWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3b583"/><stop offset="1" stop-color="#c8915f"/></linearGradient>
+                <linearGradient id="gFrame" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#77646b"/><stop offset="1" stop-color="#4c3d43"/></linearGradient>
+                <linearGradient id="gScreen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf8"/><stop offset="1" stop-color="#fdeff1"/></linearGradient>
+                <radialGradient id="gSkin" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#ffe9d8"/><stop offset="1" stop-color="#f3c3a4"/></radialGradient>
+                <radialGradient id="gBody" cx=".35" cy=".25" r=".85"><stop offset="0" stop-color="#fbd5dc"/><stop offset="1" stop-color="#df8fa1"/></radialGradient>
+                <radialGradient id="gHair" cx=".4" cy=".25" r=".8"><stop offset="0" stop-color="#8a6258"/><stop offset="1" stop-color="#55382f"/></radialGradient>
+                <linearGradient id="gMug" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff8f2"/><stop offset="1" stop-color="#eec4bd"/></linearGradient>
+                <linearGradient id="gPot" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#eca98f"/><stop offset="1" stop-color="#c97b65"/></linearGradient>
+                <linearGradient id="gLeaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b4d3a4"/><stop offset="1" stop-color="#6f9c73"/></linearGradient>
+                <filter id="fShadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#7a4b42" flood-opacity=".22"/></filter>
+              </defs>
+
+              <rect x="12" y="12" width="536" height="426" rx="46" fill="url(#gBg)"/>
+              <ellipse cx="280" cy="412" rx="232" ry="17" fill="#b98979" opacity=".2"/>
+
+              <!-- 왼쪽 모니터: 차트 -->
+              <g filter="url(#fShadow)">
+                <rect x="124" y="228" width="22" height="48" fill="#6a585e"/>
+                <rect x="98" y="269" width="74" height="10" rx="5" fill="#5a4a50"/>
+                <rect x="44" y="92" width="206" height="142" rx="15" fill="url(#gFrame)"/>
+                <rect x="54" y="102" width="186" height="122" rx="8" fill="url(#gScreen)"/>
+                <rect x="70" y="116" width="72" height="8" rx="4" fill="#d9bfc3"/>
+                <rect x="76" y="176" width="22" height="34" rx="5" fill="#f4b8c4"/>
+                <rect x="108" y="158" width="22" height="52" rx="5" fill="#eda1b0"/>
+                <rect x="140" y="167" width="22" height="43" rx="5" fill="#f2c9a0"/>
+                <rect x="172" y="137" width="22" height="73" rx="5" fill="#d9788d"/>
+                <path d="M78 162 L119 143 L151 149 L215 118" fill="none" stroke="#7d9f80" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+
+              <!-- 오른쪽 모니터: 시장 지도(추상) -->
+              <g filter="url(#fShadow)">
+                <rect x="414" y="228" width="22" height="48" fill="#6a585e"/>
+                <rect x="388" y="269" width="74" height="10" rx="5" fill="#5a4a50"/>
+                <rect x="310" y="92" width="206" height="142" rx="15" fill="url(#gFrame)"/>
+                <rect x="320" y="102" width="186" height="122" rx="8" fill="url(#gScreen)"/>
+                <path d="M338 147q10-23 37-17t20 23q-9 12-27 7t-23 5q-13-4-7-18Z" fill="#cfe0c5"/>
+                <path d="M420 126q27-13 51 2t6 29q-22 3-29 17t-24-5q-17-23-4-43Z" fill="#f2d3ad"/>
+                <path d="M370 142Q407 100 448 143" fill="none" stroke="#c75f78" stroke-width="3" stroke-dasharray="6 6"/>
+                <circle cx="370" cy="142" r="7" fill="#c75f78"/>
+                <circle cx="448" cy="143" r="7" fill="#c75f78"/>
+                <rect x="340" y="190" width="105" height="7" rx="3.5" fill="#e2c7cb"/>
+                <rect x="340" y="204" width="68" height="7" rx="3.5" fill="#eddadd"/>
+              </g>
+
+              <!-- 둥근 캐릭터 -->
+              <g filter="url(#fShadow)">
+                <path d="M213 304q4-72 67-72t67 72Z" fill="url(#gBody)"/>
+                <circle cx="280" cy="190" r="58" fill="url(#gHair)"/>
+                <circle cx="318" cy="143" r="19" fill="url(#gHair)"/>
+                <ellipse cx="280" cy="200" rx="46" ry="43" fill="url(#gSkin)"/>
+                <path d="M233 191q3-43 48-45t47 43q-27-2-43-23q-19 23-52 25Z" fill="url(#gHair)"/>
+                <circle cx="263" cy="202" r="4.5" fill="#4a332f"/>
+                <circle cx="297" cy="202" r="4.5" fill="#4a332f"/>
+                <ellipse cx="250" cy="215" rx="9" ry="5" fill="#ee9b9d" opacity=".65"/>
+                <ellipse cx="310" cy="215" rx="9" ry="5" fill="#ee9b9d" opacity=".65"/>
+                <path d="M270 217q10 10 20 0" fill="none" stroke="#8c4b4b" stroke-width="3" stroke-linecap="round"/>
+              </g>
+
+              <!-- 나무 책상 -->
+              <g filter="url(#fShadow)">
+                <rect x="66" y="308" width="22" height="100" rx="7" fill="#ad764d"/>
+                <rect x="472" y="308" width="22" height="100" rx="7" fill="#ad764d"/>
+                <rect x="30" y="276" width="500" height="40" rx="14" fill="url(#gWood)"/>
+                <path d="M52 289q70-8 132 0M355 303q64 7 145-2M205 307q35-5 70 0" fill="none" stroke="#a97048" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+              </g>
+
+              <!-- 키보드와 손 -->
+              <rect x="220" y="283" width="120" height="17" rx="6" fill="#fff8ee" stroke="#d8bfae"/>
+              <path d="M232 292h96" stroke="#d8bfae" stroke-width="3" stroke-dasharray="7 4"/>
+              <ellipse cx="233" cy="283" rx="15" ry="11" fill="url(#gSkin)"/>
+              <ellipse cx="327" cy="283" rx="15" ry="11" fill="url(#gSkin)"/>
+
+              <!-- 식물 -->
+              <g filter="url(#fShadow)">
+                <path d="M76 253Q43 241 45 207Q76 216 79 253Z" fill="url(#gLeaf)"/>
+                <path d="M78 253Q62 211 84 185Q104 214 82 253Z" fill="url(#gLeaf)"/>
+                <path d="M81 253Q87 221 119 214Q118 247 83 255Z" fill="url(#gLeaf)"/>
+                <path d="M55 249h50l-7 38q-2 7-9 7H71q-7 0-9-7Z" fill="url(#gPot)"/>
+                <rect x="51" y="244" width="58" height="12" rx="5" fill="#e59d83"/>
+              </g>
+
+              <!-- 머그컵 -->
+              <g filter="url(#fShadow)">
+                <path d="M481 254q26-2 22 15t-24 14" fill="none" stroke="#e5b5ae" stroke-width="7"/>
+                <path d="M439 245h44v39q0 11-11 11h-22q-11 0-11-11Z" fill="url(#gMug)"/>
+                <ellipse cx="461" cy="246" rx="22" ry="6" fill="#9b6c55" stroke="#fff4ee" stroke-width="3"/>
+                <circle cx="461" cy="270" r="8" fill="#eda1b0"/>
+              </g>
+              <path d="M452 234q-8-10 0-19m17 19q-8-10 0-19" fill="none" stroke="#c9a49c" stroke-width="3" stroke-linecap="round"/>
+
+              <!-- 장식 -->
+              <circle cx="280" cy="64" r="8" fill="#f4b8c4"/>
+              <circle cx="305" cy="52" r="4" fill="#d7a97c"/>
+              <circle cx="254" cy="50" r="5" fill="#a9c49e"/>
+              <rect x="204" y="346" width="152" height="34" rx="17" fill="#fffdf8"/>
+              <text x="280" y="368" text-anchor="middle" font-size="14" font-weight="700" fill="#8f5560">DATA → INSIGHT</text>
+            </svg>
+          </div>
+        </div>
+        <figcaption><strong>그림의 의미 — 데이터 작업실</strong><br>두 모니터는 숫자 분석과 해외 시장 탐색을 함께 보는 시선을, 책상 위 식물과 머그컵은 꾸준히 배우며 성장하는 태도를 나타냅니다.</figcaption>
+        <div class="scene-controls">
+          <button type="button" class="btn" id="motionToggle">움직임 멈춤</button>
+          <span class="motion-status" id="motionStatus" role="status"></span>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="block alt" id="projects" aria-labelledby="projectsTitle">
+    <div class="wrap">
+      <h2 id="projectsTitle">프로젝트</h2>
+      <p class="sub">아래 세 프로젝트는 모두 가상의 사례입니다.</p>
+      <div class="grid">
+        <article class="card">
+          <span class="tag">가상 · 전공 팀 프로젝트</span>
+          <h3>K-뷰티 베트남 시장 진입 전략</h3>
+          <p>인지도가 낮은 중소 스킨케어 브랜드가 베트남에 어떤 순서로 진입할지 정하는 4인 팀 프로젝트입니다.</p>
+          <dl class="story">
+            <div><dt>내 역할</dt><dd>시장·경쟁 조사 담당, 발표 자료 구성</dd></div>
+            <div><dt>배운 점</dt><dd>좋은 전략은 시장 매력만큼 기업의 실행 여력을 함께 봐야 한다.</dd></div>
+          </dl>
+          <p class="power">💪 강점: 기준을 세워 비교하기</p>
+          <ul class="chips"><li>시장조사</li><li>STP</li><li>채널 전략</li></ul>
+          <button type="button" class="btn" data-detail="d1" aria-haspopup="dialog">상세 보기<span class="skip">: K-뷰티 시장 진입 전략</span></button>
+        </article>
+        <article class="card">
+          <span class="tag">가상 · 개인 프로젝트</span>
+          <h3>수출 유망시장 비교 대시보드</h3>
+          <p>수출 후보 국가를 같은 기준으로 비교하는 Excel 대시보드를 혼자 기획하고 만들었습니다.</p>
+          <dl class="story">
+            <div><dt>내 역할</dt><dd>기획·지표 설계·데이터 정리·시각화 전 과정</dd></div>
+            <div><dt>배운 점</dt><dd>점수는 판단을 돕는 도구이므로 가정과 한계를 함께 밝혀야 한다.</dd></div>
+          </dl>
+          <p class="power">💪 강점: 데이터를 근거 있는 제안으로</p>
+          <ul class="chips"><li>Excel</li><li>지표 설계</li><li>시각화</li></ul>
+          <button type="button" class="btn" data-detail="d2" aria-haspopup="dialog">상세 보기<span class="skip">: 수출 유망시장 대시보드</span></button>
+        </article>
+        <article class="card">
+          <span class="tag">가상 · 인턴 과제</span>
+          <h3>해외 고객 리뷰 분류와 인사이트 정리</h3>
+          <p>아모레퍼시픽 인턴이라는 가상 설정에서, 직접 만든 예시 리뷰를 분류하고 개선 아이디어를 제안했습니다.</p>
+          <dl class="story">
+            <div><dt>내 역할</dt><dd>인턴 1인 담당(멘토 검토), 분류 기준 작성과 요약</dd></div>
+            <div><dt>배운 점</dt><dd>분류 기준을 먼저 합의해야 분석 결과가 일관된다.</dd></div>
+          </dl>
+          <p class="power">💪 강점: 팀을 끝까지 챙기는 소통</p>
+          <ul class="chips"><li>VOC 분석</li><li>분류 기준</li><li>보고서</li></ul>
+          <button type="button" class="btn" data-detail="d3" aria-haspopup="dialog">상세 보기<span class="skip">: 해외 고객 리뷰 분석</span></button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="skills" aria-labelledby="skillsTitle">
+    <div class="wrap">
+      <h2 id="skillsTitle">강점과 역량</h2>
+      <p class="sub">강점은 선언이 아니라 경험으로 보여드립니다. (모든 경험은 가상)</p>
+      <div class="grid">
+        <article class="card">
+          <h3>① 기준을 세워 비교합니다</h3>
+          <p>선택지가 많을 때 평가 기준부터 정해 같은 잣대로 비교하고, 팀의 논의를 정리합니다.</p>
+          <p class="proof">근거: K-뷰티 진입 전략 · 수출 유망시장 대시보드</p>
+          <ul class="chips"><li>시장·무역 조사</li><li>비교표 설계</li></ul>
+        </article>
+        <article class="card">
+          <h3>② 데이터를 근거 있는 제안으로 바꿉니다</h3>
+          <p>숫자를 보고 끝내지 않고 출처와 한계를 밝히며, 상대가 바로 판단할 수 있는 제안으로 정리합니다.</p>
+          <p class="proof">근거: 수출 유망시장 대시보드 · 해외 리뷰 분석</p>
+          <ul class="chips"><li>Excel</li><li>차트</li><li>PowerPoint</li></ul>
+        </article>
+        <article class="card">
+          <h3>③ 팀을 끝까지 챙깁니다</h3>
+          <p>피드백을 빠르게 받아 반영하고, 맡은 일의 진행 상황을 먼저 공유합니다.</p>
+          <p class="proof">근거: 아모레퍼시픽 인턴 · 코트라 덱스터즈</p>
+          <ul class="chips"><li>영어 자료 요약</li><li>일정 조율</li><li>피드백 반영</li></ul>
+        </article>
+      </div>
+      <div class="fit">
+        <h3>한국무역협회에서 이렇게 일하겠습니다</h3>
+        <ul>
+          <li>수출기업이 필요한 해외 시장 자료를 빠르고 정확하게 조사·정리합니다.</li>
+          <li>출처와 기준 시점을 밝혀, 믿고 쓸 수 있는 자료를 만듭니다.</li>
+          <li>현장의 의견을 팀과 기업에 쉽게 전달하는 연결고리가 되겠습니다.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt" id="activities" aria-labelledby="activitiesTitle">
+    <div class="wrap">
+      <h2 id="activitiesTitle">활동 기록</h2>
+      <p class="sub">각 활동에서 맡은 역할, 한 일, 배운 점을 정리했습니다. 기간과 내용은 모두 가상입니다.</p>
+      <ol class="timeline">
+        <li>
+          <time>2026.07 – 2026.08 · 가상</time>
+          <h3>아모레퍼시픽 인턴</h3>
+          <dl>
+            <div><dt>역할</dt><dd>해외 시장 자료 정리와 고객 리뷰 분류 담당 인턴</dd></div>
+            <div><dt>한 일</dt><dd>분류 기준을 직접 작성하고 멘토 피드백으로 보완했으며, 예시 리뷰를 분류해 한 장 요약을 팀에 공유했습니다.</dd></div>
+            <div><dt>배운 점</dt><dd>기준을 먼저 합의하고 피드백을 일찍 받으면 수정 비용이 줄어듭니다.</dd></div>
+            <div><dt>강점</dt><dd>팀을 끝까지 챙기는 소통</dd></div>
+          </dl>
+        </li>
+        <li>
+          <time>2026.03 – 2026.06 · 가상</time>
+          <h3>코트라 덱스터즈 활동</h3>
+          <dl>
+            <div><dt>역할</dt><dd>수출 준비 기업을 가정한 해외 바이어 조사와 영문 소개 콘텐츠 초안 담당</dd></div>
+            <div><dt>한 일</dt><dd>바이어 후보를 국가·규모·취급 품목 기준으로 정리하고, 영문 제품 소개 초안을 작성해 팀원 검토를 받았습니다.</dd></div>
+            <div><dt>배운 점</dt><dd>같은 제품도 바이어 관점에서 설명해야 전달됩니다. 수출 지원은 조사와 표현이 함께 필요합니다.</dd></div>
+            <div><dt>강점</dt><dd>기준을 세워 비교하기 · 영어 자료 요약</dd></div>
+          </dl>
+        </li>
+        <li>
+          <time>2025.03 – 현재 · 가상</time>
+          <h3>가톨릭대학교 국제학부 · 경영학과 복수전공</h3>
+          <dl>
+            <div><dt>역할</dt><dd>팀 프로젝트의 조사·자료 구성 담당</dd></div>
+            <div><dt>한 일</dt><dd>국제통상과 마케팅 수업을 연결해 시장 비교 프로젝트를 수행하고 발표했습니다.</dd></div>
+            <div><dt>배운 점</dt><dd>이론은 실제 기업의 제약을 함께 볼 때 쓸모 있는 제안이 됩니다.</dd></div>
+            <div><dt>강점</dt><dd>데이터를 근거 있는 제안으로</dd></div>
+          </dl>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block" id="contact" aria-labelledby="contactTitle">
+    <div class="wrap contact">
+      <h2 id="contactTitle">연락처</h2>
+      <p>가상 포트폴리오용 이메일입니다.</p>
+      <a class="email" href="mailto:ksy@gmail.com">ksy@gmail.com</a>
+      <button type="button" class="btn primary" id="copyEmail">이메일 복사</button>
+      <p id="copyStatus" role="status"></p>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 고승연 (가상 인물) · 모든 이력은 가상이며, 실제 지원 자료가 아닙니다.</footer>
+
+<dialog id="detailDialog" aria-labelledby="dialogHeading">
+  <button type="button" class="dialog-close">닫기</button>
+  <div id="dialogBody"></div>
+</dialog>
+
+<template id="d1">
+  <span class="tag">가상 사례 · 4인 팀 프로젝트</span>
+  <h3 id="dialogHeading">K-뷰티 베트남 시장 진입 전략</h3>
+  <p class="role-box"><b>내 역할</b> 시장·경쟁 조사 담당 / 발표 자료 구성</p>
+  <h4>상황</h4><p>인지도가 낮은 중소 스킨케어 브랜드가 한정된 예산으로 베트남에 진출한다고 가정하고, 진입 순서를 정해야 했습니다.</p>
+  <h4>내가 한 일</h4>
+  <ul>
+    <li>온라인몰·드럭스토어·편집숍 채널을 진입 비용, 도달 고객, 재고 부담, 브랜드 통제력의 4가지 기준으로 비교한 표를 만들었습니다.</li>
+    <li>팀원 의견이 갈리자 ‘채널 선택 전에 평가 기준부터 합의하자’고 제안해 논의를 정리했습니다.</li>
+    <li>조사 내용을 발표 흐름(문제 → 비교 → 제안)에 맞춰 슬라이드로 구성했습니다.</li>
+  </ul>
+  <h4>결과</h4><p>온라인 시험 판매로 반응을 확인한 뒤 오프라인으로 넓히는 2단계 진입안을 발표했습니다. (가상)</p>
+  <h4>배운 점</h4><p class="learn">시장 규모가 커 보여도 기업이 감당할 수 있는 순서가 아니면 전략이 되지 않습니다. 비교 기준을 먼저 맞추면 의견 충돌도 줄어든다는 것을 배웠습니다.</p>
+  <h4>보여준 강점</h4><p>기준을 세워 비교하기 · 팀 논의 정리</p>
+  <h4>한국무역협회 업무와 연결</h4><p class="fit-note">중소 수출기업이 ‘어느 시장에, 어떤 순서로’ 나갈지 고민할 때 필요한 비교 자료를 만드는 일에 바로 연결됩니다.</p>
+</template>
+<template id="d2">
+  <span class="tag">가상 사례 · 개인 프로젝트</span>
+  <h3 id="dialogHeading">수출 유망시장 비교 대시보드</h3>
+  <p class="role-box"><b>내 역할</b> 기획 · 지표 설계 · 데이터 정리 · 시각화 (혼자 전 과정 수행)</p>
+  <h4>상황</h4><p>후보 국가가 여러 곳일 때 ‘감’이 아니라 같은 기준으로 우선순위를 비교할 도구가 필요하다고 생각했습니다.</p>
+  <h4>내가 한 일</h4>
+  <ul>
+    <li>수입 규모, 성장성, 진입 장벽을 비교 지표로 정하고, 지표마다 점수 환산 규칙을 적었습니다.</li>
+    <li>가중치를 바꾸면 순위가 자동으로 바뀌도록 Excel 수식을 설계했습니다.</li>
+    <li>모든 수치에 출처와 기준 시점을 적는 별도 시트를 만들어, 결과를 검증할 수 있게 했습니다. (예시 데이터)</li>
+  </ul>
+  <h4>결과</h4><p>가중치에 따라 1순위 국가가 달라지는 과정을 한 화면에서 보여주는 대시보드를 완성했습니다. (가상)</p>
+  <h4>배운 점</h4><p class="learn">점수만 내놓으면 설득력이 약합니다. 어떤 가정으로 계산했고 무엇이 한계인지 함께 밝혀야 결과를 믿고 쓸 수 있다는 것을 배웠습니다.</p>
+  <h4>보여준 강점</h4><p>데이터를 근거 있는 제안으로 · 끝까지 책임지는 마무리</p>
+  <h4>한국무역협회 업무와 연결</h4><p class="fit-note">무역통계와 시장 자료를 기업이 이해하기 쉬운 비교 자료로 바꾸고, 출처를 투명하게 밝히는 업무에 활용할 수 있습니다.</p>
+</template>
+<template id="d3">
+  <span class="tag">가상 사례 · 실제 기업 자료 아님</span>
+  <h3 id="dialogHeading">해외 고객 리뷰 분류와 인사이트 정리</h3>
+  <p class="role-box"><b>내 역할</b> 인턴 1인 담당 (멘토 검토) · 분류 기준 작성 / 분류 / 요약 보고</p>
+  <h4>상황</h4><p>가상 설정상, 흩어진 해외 고객 의견에서 반복되는 불편을 찾아 팀에 공유하는 과제를 맡았습니다. 분석에는 제가 직접 만든 예시 리뷰만 사용했습니다.</p>
+  <h4>내가 한 일</h4>
+  <ul>
+    <li>사용감·향·포장·배송으로 분류 기준 초안을 쓰고, 멘토 피드백에 따라 ‘기타’ 처리 규칙을 보완했습니다.</li>
+    <li>예시 리뷰를 기준에 맞춰 분류하고, 반복되는 불편 3가지를 뽑았습니다.</li>
+    <li>결과를 한 장 요약과 개선 아이디어로 정리해 팀 회의에서 공유했습니다.</li>
+  </ul>
+  <h4>결과</h4><p>포장 안내 보완과 제품 설명 문구 개선 아이디어를 제안했습니다. (가상)</p>
+  <h4>배운 점</h4><p class="learn">같은 의견도 사람마다 다르게 분류할 수 있습니다. 분류 기준과 애매한 경우의 처리 규칙을 먼저 합의해야 결과가 일관되고, 피드백은 빨리 받을수록 수정 비용이 작다는 것을 배웠습니다.</p>
+  <h4>보여준 강점</h4><p>팀을 끝까지 챙기는 소통 · 피드백을 반영하는 태도</p>
+  <h4>한국무역협회 업무와 연결</h4><p class="fit-note">기업 현장의 의견과 시장 반응을 정리해 담당자와 기업에 공유하는 지원 업무에 도움이 됩니다.</p>
+</template>
+
+<script>
+(() => {
+  'use strict';
+  const root = document.documentElement;
+  const $ = (s) => document.querySelector(s);
+
+  /* ---------- 메뉴 ---------- */
+  const menuBtn = $('.menu-btn');
+  const nav = $('#siteNav');
+  function setMenu(open) {
+    nav.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.textContent = open ? '닫기' : '메뉴';
+  }
+  menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+  nav.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+  $('.logo').addEventListener('click', () => setMenu(false));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menuBtn.focus(); }
+  });
+  root.classList.add('js');
+
+  /* 현재 보고 있는 메뉴 표시 */
+  const links = [...nav.querySelectorAll('a')];
+  const sections = links.map((a) => $(a.getAttribute('href')));
+  function markCurrent() {
+    let index = 0;
+    sections.forEach((s, i) => { if (s.getBoundingClientRect().top <= 140) index = i; });
+    if (innerHeight + scrollY >= root.scrollHeight - 2) index = sections.length - 1;
+    links.forEach((a, i) => a.setAttribute('aria-current', String(i === index)));
+  }
+  addEventListener('scroll', markCurrent, { passive: true });
+  markCurrent();
+
+  /* ---------- 상세 보기 ---------- */
+  const dialog = $('#detailDialog');
+  const dialogBody = $('#dialogBody');
+  let opener = null;
+  document.querySelectorAll('[data-detail]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      opener = btn;
+      dialogBody.replaceChildren(document.getElementById(btn.dataset.detail).content.cloneNode(true));
+      dialog.showModal();
+      dialog.scrollTop = 0;
+    });
+  });
+  $('.dialog-close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', (e) => {
+    if (e.target !== dialog) return;
+    const r = dialog.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
+  });
+  dialog.addEventListener('close', () => { if (opener) opener.focus(); });
+
+  /* ---------- 이메일 복사 ---------- */
+  $('#copyEmail').addEventListener('click', async () => {
+    const status = $('#copyStatus');
+    try {
+      await navigator.clipboard.writeText('ksy@gmail.com');
+      status.textContent = '이메일을 복사했습니다.';
+    } catch (err) {
+      status.textContent = '자동 복사가 안 됩니다. 위 주소를 직접 선택해 복사해 주세요.';
+    }
+  });
+
+  /* ---------- 데이터 작업실 움직임 ---------- */
+  const scene = $('.scene-motion');
+  const toggle = $('#motionToggle');
+  const status = $('#motionStatus');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+
+  const PERIOD = 7000;      // 떠 있는 주기(ms)
+  const FLOAT = 5;          // 위아래 폭(px)
+  const MOVE = 8;           // 마우스 추적 이동(px)
+  const TILT = 4;           // 최대 기울기(deg)
+  const SCROLL_MAX = 20;    // 스크롤 상승 한도(px)
+
+  const target = { x: 0, y: 0 };   // 마우스 위치(-1 ~ 1)
+  const current = { x: 0, y: 0, scroll: 0 };
+  let frameId = null;
+  let lastTime = null;
+  let elapsed = 0;
+  let userPaused = false;
+
+  const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
+  const resetPointer = () => { target.x = 0; target.y = 0; };
+
+  function frame(time) {
+    // 첫 프레임과 긴 지연은 제한해 순간 이동을 막습니다.
+    const dt = lastTime === null ? 0 : clamp(time - lastTime, 0, 50);
+    lastTime = time;
+    elapsed = (elapsed + dt) % PERIOD;
+
+    const ease = 1 - Math.exp(-dt / 180);  // 화면 주사율과 무관한 보간
+    const scrollTarget = clamp(scrollY * 0.08, 0, SCROLL_MAX);
+    current.x += (target.x - current.x) * ease;
+    current.y += (target.y - current.y) * ease;
+    current.scroll += (scrollTarget - current.scroll) * ease;
+
+    const floatY = Math.sin((elapsed / PERIOD) * Math.PI * 2) * FLOAT;
+    const x = current.x * MOVE;
+    const y = floatY + current.y * MOVE * 0.5 - current.scroll;
+    // 두 축을 합친 기울기가 TILT를 넘지 않도록 길이를 제한합니다.
+    const length = Math.max(1, Math.hypot(current.x, current.y));
+    const rotateY = (current.x / length) * TILT;
+    const rotateX = (-current.y / length) * TILT;
+
+    scene.style.transform =
+      `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
+    frameId = requestAnimationFrame(frame);
+  }
+
+  function stop() {
+    if (frameId !== null) cancelAnimationFrame(frameId);
+    frameId = null;
+    lastTime = null;
+  }
+
+  function update() {
+    stop();
+    if (reduced.matches) {
+      resetPointer();
+      elapsed = 0;
+      current.x = current.y = current.scroll = 0;
+      scene.style.transform = 'none';
+      toggle.disabled = true;
+      toggle.textContent = '움직임 꺼짐';
+      status.textContent = '기기의 ‘동작 줄이기’ 설정을 따르고 있습니다.';
+      return;
+    }
+    toggle.disabled = false;
+    toggle.textContent = userPaused ? '움직임 재생' : '움직임 멈춤';
+    status.textContent = userPaused ? '움직임을 멈췄습니다.' : '';
+    if (!userPaused && !document.hidden) frameId = requestAnimationFrame(frame);
+  }
+
+  addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse' || !finePointer.matches || userPaused || reduced.matches) return;
+    const r = scene.parentElement.getBoundingClientRect(); // 움직이지 않는 부모 기준
+    target.x = clamp((e.clientX - (r.left + r.width / 2)) / (innerWidth / 2), -1, 1);
+    target.y = clamp((e.clientY - (r.top + r.height / 2)) / (innerHeight / 2), -1, 1);
+  }, { passive: true });
+  addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') resetPointer(); }, { passive: true });
+  root.addEventListener('mouseleave', resetPointer);
+  addEventListener('blur', resetPointer);
+
+  toggle.addEventListener('click', () => { userPaused = !userPaused; resetPointer(); update(); });
+  document.addEventListener('visibilitychange', update);
+  reduced.addEventListener('change', update);
+  finePointer.addEventListener('change', resetPointer);
+  update();
+})();
+</script>
+</body>
+</html>
